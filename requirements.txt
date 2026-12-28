@@ -3,4 +3,4 @@ joblib
 pydantic
 uvicorn
 pandas
-scikit-learn
+scikit-learn==1.9.0
