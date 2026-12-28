@@ -6,19 +6,15 @@
   const form = document.getElementById("predict-form");
   const submitBtn = document.getElementById("submit-btn");
   const resetBtn = document.getElementById("reset-btn");
-  const errorRetryBtn = document.getElementById("error-retry-btn");
 
   const stateIdle = document.getElementById("state-idle");
   const stateLoading = document.getElementById("state-loading");
   const stateResult = document.getElementById("state-result");
-  const stateError = document.getElementById("state-error");
 
   const scoreNumberEl = document.getElementById("score-number");
   const scoreBandEl = document.getElementById("score-band");
   const scoreContextEl = document.getElementById("score-context");
   const gaugeFill = document.getElementById("gauge-fill");
-  const errorLabelEl = document.getElementById("error-label");
-  const errorCopyEl = document.getElementById("error-copy");
 
   const GAUGE_ARC_LENGTH = 314; // approx pi * r(100)
 
@@ -152,8 +148,8 @@
   // UI state switching
   // ---------------------------------------------------------
   function showState(name) {
-    [stateIdle, stateLoading, stateResult, stateError].forEach((el) => (el.hidden = true));
-    ({ idle: stateIdle, loading: stateLoading, result: stateResult, error: stateError }[name]).hidden = false;
+    [stateIdle, stateLoading, stateResult].forEach((el) => (el.hidden = true));
+    ({ idle: stateIdle, loading: stateLoading, result: stateResult }[name]).hidden = false;
   }
 
   function setSubmitting(isSubmitting) {
@@ -198,12 +194,6 @@
     });
 
     showState("result");
-  }
-
-  function renderError(label, copy) {
-    errorLabelEl.textContent = label;
-    errorCopyEl.textContent = copy;
-    showState("error");
   }
 
   // ---------------------------------------------------------
@@ -254,12 +244,8 @@
       if (res.status === 422) {
         const body = await res.json().catch(() => null);
         const matched = body && applyServerValidationErrors(body.detail);
-        renderError(
-          "Check your inputs",
-          matched
-            ? "The API rejected a few fields — details are marked on the form."
-            : "The API rejected this submission. Please review your inputs and try again."
-        );
+        if (!matched) console.error("Prediction request rejected:", body);
+        showState("idle");
         return;
       }
 
@@ -267,22 +253,22 @@
         let detailMsg = `The API responded with status ${res.status}.`;
         const body = await res.json().catch(() => null);
         if (body && typeof body.detail === "string") detailMsg = body.detail;
-        renderError("Prediction failed", detailMsg);
+        console.error("Prediction failed:", detailMsg);
+        showState("idle");
         return;
       }
 
       const data = await res.json();
       if (typeof data.predicted_mental_health_score !== "number") {
-        renderError("Unexpected response", "The API responded, but the score was missing or malformed.");
+        console.error("Prediction response did not contain a valid score:", data);
+        showState("idle");
         return;
       }
 
       renderResult(data.predicted_mental_health_score);
     } catch (err) {
-      renderError(
-        "Can't reach the server",
-        `Couldn't connect to ${API_BASE}. Make sure the backend is running (uvicorn main:app --port 2200 --reload) and reachable from this page.`
-      );
+      console.error("Unable to reach the prediction server:", err);
+      showState("idle");
     } finally {
       setSubmitting(false);
     }
@@ -295,10 +281,10 @@
   });
 
   resetBtn.addEventListener("click", () => {
-    showState("idle");
-  });
-
-  errorRetryBtn.addEventListener("click", () => {
+    form.reset();
+    stressHiddenInput.value = "";
+    clearAllErrors();
+    segGroup.querySelectorAll(".seg-btn").forEach((btn) => btn.classList.remove("active"));
     showState("idle");
   });
 })();

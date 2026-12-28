@@ -467,36 +467,6 @@ input:invalid:not(:placeholder-shown):not(:focus) {
 .reset-btn:hover { box-shadow: 0 6px 16px rgba(0,0,0,0.18); }
 .reset-btn:active { transform: scale(0.98); }
 
-/* error state */
-.state-error { padding: 28px 0; }
-.error-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(217,83,79,0.18);
-  color: #FF9B95;
-  border: 1.5px solid rgba(255,155,149,0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 18px;
-  margin-bottom: 16px;
-}
-.error-label {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 19px;
-  margin: 0 0 6px;
-}
-.error-copy {
-  font-size: 13px;
-  color: rgba(234,243,238,0.7);
-  max-width: 250px;
-  margin: 0 0 22px;
-}
-
 /* =========================================================
    FOOTER
    ========================================================= */
