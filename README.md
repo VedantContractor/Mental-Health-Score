@@ -6,6 +6,7 @@ An educational machine-learning project that explores how students' social-media
 
 ## Table of Contents
 
+- [Live Demo](#live-demo)
 - [Project Overview](#project-overview)
 - [Objectives](#objectives)
 - [Dataset](#dataset)
@@ -17,12 +18,17 @@ An educational machine-learning project that explores how students' social-media
 - [Application Architecture](#application-architecture)
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
-- [Local Setup](#local-setup)
 - [API Reference](#api-reference)
 - [Deployment Notes](#deployment-notes)
 - [Possible Future Improvements](#possible-future-improvements)
 - [Disclaimer](#disclaimer)
 - [Author and Acknowledgements](#author-and-acknowledgements)
+
+## Live Demo
+
+[Open Live Application](https://mental-health-score-1-7tu7.onrender.com/)
+
+Note: The application is hosted on Render's free tier. If the service is inactive, its first startup may take approximately 1 minute. Please wait for the application to load.
 
 ## Project Overview
 
@@ -222,78 +228,6 @@ Mental-Health-Score/
 | `script.js` | Form validation, API request, and result rendering |
 | `requirements.txt` | Python runtime dependencies |
 | `README.md` | Project documentation |
-
-## Local Setup
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/VedantContractor/Mental-Health-Score.git
-cd Mental-Health-Score
-```
-
-### 2. Create and activate a virtual environment
-
-**Windows PowerShell**
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-**Windows Command Prompt**
-
-```bat
-python -m venv .venv
-.venv\Scripts\activate.bat
-```
-
-**Linux or macOS**
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-The repository does not specify a Python version. Use a Python version compatible with the installed package releases and the serialized scikit-learn model.
-
-### 3. Install API dependencies
-
-Run this from the repository root with the virtual environment active:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-To run the notebook's EDA cells, install its additional plotting dependencies if they are not already available:
-
-```bash
-python -m pip install jupyter matplotlib seaborn
-```
-
-### 4. Start the FastAPI backend
-
-Run from the repository root, where `Mental_Health_Model.pkl` is located:
-
-```bash
-uvicorn main:app --reload --host 127.0.0.1 --port 8000
-```
-
-The API is then available at `http://127.0.0.1:8000`. FastAPI's interactive documentation is at `http://127.0.0.1:8000/docs`; the OpenAPI schema is at `http://127.0.0.1:8000/openapi.json`.
-
-### 5. Serve the frontend
-
-In a second terminal, from the project root:
-
-```bash
-python -m http.server 5500
-```
-
-Open `http://127.0.0.1:5500/index.html` in a browser. The current `script.js` sets its API base URL to `https://mental-health-score-tpqg.onrender.com`, so the page uses that configured backend by default. To send browser requests to the local backend instead, temporarily change the `API_BASE` constant in `script.js` to `http://127.0.0.1:8000`.
-
-### 6. Run the training notebook
-
-Open `ML_Project.ipynb` in a Jupyter-compatible environment with the notebook dependencies installed. The notebook reads the CSV by a relative filename, so start Jupyter with the project root as its working directory. Running the notebook trains models and writes `Mental_Health_Model.pkl` to the current working directory.
 
 ## API Reference
 
